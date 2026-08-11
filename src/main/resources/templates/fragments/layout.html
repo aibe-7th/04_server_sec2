@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>레이아웃 조각</title>
+    <!-- [문서와 차이] CSS 미사용: app.css link 제외 -->
+</head>
+<body>
+
+<div th:fragment="head-css">
+    <!-- [문서와 차이] CSS 미사용: app.css link 제외 -->
+</div>
+
+<nav th:fragment="nav" class="nav">
+    <div class="row">
+        <a th:href="@{/}">Sec-Adv</a>
+        <a th:href="@{/boards}">게시판</a>
+    </div>
+    <div class="row">
+        <a th:href="@{/login}" sec:authorize="isAnonymous()">로그인</a>
+        <a th:href="@{/signup}" sec:authorize="isAnonymous()">회원가입</a>
+
+        <span sec:authorize="isAuthenticated()" sec:authentication="name"></span>
+        <a th:href="@{/user-accounts/me}" sec:authorize="isAuthenticated()">내 정보</a>
+        <a th:href="@{/admin/user-accounts}" sec:authorize="hasRole('ADMIN')">회원 관리</a>
+
+        <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+            <button type="submit">로그아웃</button>
+        </form>
+    </div>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>접근 거부</title>
+    <!-- [문서와 차이] CSS 미사용: app.css link 제외 -->
+    <div th:replace="~{fragments/layout :: head-css}"></div>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="stack">
+    <h1>접근 권한이 없습니다</h1>
+    <p>이 페이지에 접근할 권한이 없습니다. 관리자 계정으로 로그인했는지 확인해주세요.</p>
+    <a th:href="@{/boards}">게시판으로 돌아가기</a>
+</div>
+</body>
+</html>

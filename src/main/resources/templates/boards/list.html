@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판</title>
+    <!-- [문서와 차이] CSS 미사용: app.css link 제외 -->
+    <div th:replace="~{fragments/layout :: head-css}"></div>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<section>
+    <div class="row">
+        <h2>게시판</h2>
+        <a th:if="${isLoggedIn}" th:href="@{/boards/new}">글쓰기</a>
+    </div>
+    <div class="stack">
+        <div class="row" th:each="board : ${boards}">
+            <a th:href="@{/boards/{id}(id=${board.id})}" th:text="${board.title}"></a>
+            <span th:text="${board.authorNickname}"></span>
+            <span th:text="${board.createdAt}"></span>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>페이지를 찾을 수 없습니다</title>
+    <!-- [문서와 차이] CSS 미사용: app.css link 제외 -->
+    <div th:replace="~{fragments/layout :: head-css}"></div>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<section>
+    <div class="stack">
+        <h2>404 - 페이지를 찾을 수 없습니다</h2>
+        <p>요청하신 자원이 존재하지 않습니다.</p>
+        <a th:href="@{/boards}">목록으로</a>
+    </div>
+</section>
+</body>
+</html>

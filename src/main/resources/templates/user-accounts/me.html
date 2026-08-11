@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>내 정보</title>
+    <!-- [문서와 차이] CSS 미사용: app.css link 제외 -->
+    <div th:replace="~{fragments/layout :: head-css}"></div>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="stack">
+    <h1>내 정보</h1>
+    <dl>
+        <dt>아이디</dt>
+        <dd th:text="${userAccount.username}"></dd>
+        <dt>닉네임</dt>
+        <dd th:text="${userAccount.nickname}"></dd>
+        <dt>권한</dt>
+        <dd th:text="${userAccount.roles}"></dd>
+        <dt>가입일</dt>
+        <dd th:text="${userAccount.createdAt}"></dd>
+    </dl>
+
+    <h2>닉네임 변경</h2>
+    <form class="form" th:action="@{/user-accounts/me/nickname}" th:object="${nicknameUpdateRequest}" method="post">
+        <input type="text" th:field="*{nickname}">
+        <p th:if="${#fields.hasErrors('nickname')}" th:errors="*{nickname}"></p>
+        <div class="actions">
+            <button type="submit">변경</button>
+        </div>
+    </form>
+
+    <h2>비밀번호 변경</h2>
+    <form class="form" th:action="@{/user-accounts/me/password}" th:object="${passwordUpdateRequest}" method="post">
+        <input type="password" th:field="*{currentPassword}" placeholder="현재 비밀번호">
+        <input type="password" th:field="*{newPassword}" placeholder="새 비밀번호">
+        <p th:if="${#fields.hasErrors('currentPassword')}" th:errors="*{currentPassword}"></p>
+        <p th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}"></p>
+        <div class="actions">
+            <button type="submit">변경</button>
+        </div>
+    </form>
+
+    <h2>회원 탈퇴</h2>
+    <form class="form" th:action="@{/user-accounts/me/withdraw}" method="post">
+        <div class="actions">
+            <button type="submit">탈퇴하기</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

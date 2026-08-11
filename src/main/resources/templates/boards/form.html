@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${boardId} != null ? '글 수정' : '글쓰기'">글쓰기</title>
+    <!-- [문서와 차이] CSS 미사용: app.css link 제외 -->
+    <div th:replace="~{fragments/layout :: head-css}"></div>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<section>
+    <h2 th:text="${boardId} != null ? '글 수정' : '글쓰기'">글쓰기</h2>
+    <form class="form"
+          th:action="${boardId} != null ? @{/boards/{id}/edit(id=${boardId})} : @{/boards}"
+          th:object="${boardForm}" method="post">
+        <div class="stack">
+            <input type="text" th:field="*{title}" placeholder="제목">
+            <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+            <textarea th:field="*{content}" placeholder="내용"></textarea>
+            <span th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></span>
+            <div class="actions">
+                <button type="submit" th:text="${boardId} != null ? '수정' : '등록'">등록</button>
+            </div>
+        </div>
+    </form>
+</section>
+</body>
+</html>
